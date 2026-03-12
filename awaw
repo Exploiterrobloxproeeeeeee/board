@@ -1,0 +1,73 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local rootPart = character:WaitForChild("Torso")
+
+-- Configuration
+local PositionOffset = CFrame.new(0, 0, -6) 
+local isAnchored = true -- Track state
+
+-- Create the Part
+local part = Instance.new("Part")
+part.Name = "WeaponListBoard"
+part.Size = Vector3.new(6, 5, 0.2)
+part.CFrame = rootPart.CFrame * PositionOffset
+part.Anchored = isAnchored
+part.Massless = true
+part.Color = Color3.fromRGB(215, 197, 154)
+part.Material = Enum.Material.WoodPlanks
+part.Parent = workspace
+
+-- Add Attributes
+part:SetAttribute("Grabbable", true)
+part:SetAttribute("StrengthBoost", 1600)
+
+-- Setup SurfaceGui
+local surfaceGui = Instance.new("SurfaceGui", part)
+surfaceGui.Face = Enum.NormalId.Back 
+surfaceGui.Adornee = part
+
+-- Main Text
+local textLabel = Instance.new("TextLabel", surfaceGui)
+textLabel.Size = UDim2.new(1, 0, 0.8, 0)
+textLabel.BackgroundTransparency = 1
+textLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+textLabel.TextScaled = true
+textLabel.Font = Enum.Font.SourceSansBold
+textLabel.Text = [[These are all Weapons Currently in V.6 of the Custom Guns Script By TeaVR:
+
+1. Raging Bull - Whizzbanger
+2. USP - HL2 USP
+3. M1911 - M1911 Blowback
+4. Python - .32 Revolver
+5. MP5 - TEC-9
+6. UMP-45 - Cat-45
+7. MK18 - AR-15
+8. Glock 17 - Glock (idk)
+9. UMP-45 - Kriss Vector
+10. RPG-7 - OLD OVR RPG
+11. Unmounted LMG - M249 Low Poly Mesh
+12. Classic M1911 - OLD OVR M1911
+13. Cobra - Plasma Revolver (CFVR)]]
+
+-- Create the Toggle Button
+local toggleButton = Instance.new("TextButton", surfaceGui)
+toggleButton.Size = UDim2.new(0.3, 0, 0.15, 0)
+toggleButton.Position = UDim2.new(0.65, 0, 0.82, 0)
+toggleButton.Text = "Unanchor"
+toggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.TextScaled = true
+
+-- Toggle Logic
+toggleButton.MouseButton1Click:Connect(function()
+    isAnchored = not isAnchored -- Flip the boolean
+    part.Anchored = isAnchored
+    
+    if isAnchored then
+        toggleButton.Text = "ANCHORED"
+        toggleButton.BackgroundColor3 = Color3.fromRGB(63, 13, 3) -- Red when anchored
+    else
+        toggleButton.Text = "UNANCHORED"
+        toggleButton.BackgroundColor3 = Color3.fromRGB(175, 175, 175) -- Green when free
+    end
+end)
